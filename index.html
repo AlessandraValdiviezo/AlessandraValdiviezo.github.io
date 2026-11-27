@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<!-- El atributo lang lo actualiza script.js al cambiar de idioma -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.titulo">Allessandra Alban Valdiviezo | Economista</title>
+  <meta name="description" data-i18n-content="meta.descripcion" content="Portafolio de Allessandra Alban Valdiviezo: economía, investigación cuantitativa y datos.">
+
+  <!-- Marca que JavaScript está activo (si no lo está, todo el menú y contenido base se ve igual) -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Tipografías de Google Fonts: Playfair Display (títulos) y Source Sans 3 (texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <!-- defer: el script se ejecuta cuando el HTML ya cargó -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Enlace para saltar al contenido (accesibilidad con teclado) -->
+  <a class="saltar" href="#contenido" data-i18n="nav.saltar">Saltar al contenido</a>
+
+  <!-- ===================== NAVEGACIÓN ===================== -->
+  <header class="cabecera">
+    <nav class="nav contenedor" aria-label="Principal" data-i18n-aria="nav.etiqueta">
+      <a class="marca" href="#inicio">Allessandra Alban</a>
+
+      <div class="nav-acciones">
+        <!-- Botón de idioma ES / EN -->
+        <button type="button" class="boton-idioma" id="boton-idioma" data-i18n-aria="nav.cambiarIdioma" aria-label="ES / EN: cambiar a inglés">
+          <span data-idioma="es">ES</span><span aria-hidden="true">/</span><span data-idioma="en">EN</span>
+        </button>
+
+        <!-- Botón hamburguesa (solo en celular) -->
+        <button type="button" class="hamburguesa" id="hamburguesa" aria-expanded="false" aria-controls="menu" data-i18n-aria="nav.abrirMenu" aria-label="Abrir menú">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+      <ul class="menu" id="menu">
+        <li><a href="#inicio" data-i18n="nav.inicio">Inicio</a></li>
+        <li><a href="#sobre-mi" data-i18n="nav.sobre">Sobre mí</a></li>
+        <li><a href="#habilidades" data-i18n="nav.habilidades">Habilidades</a></li>
+        <li><a href="#proyectos" data-i18n="nav.proyectos">Proyectos</a></li>
+        <li><a href="#experiencia" data-i18n="nav.experiencia">Trayectoria</a></li>
+        <li><a href="#contacto" data-i18n="nav.contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <!-- ===================== INICIO (HERO) ===================== -->
+    <section class="hero" id="inicio" aria-labelledby="titulo-inicio">
+      <div class="contenedor hero-rejilla">
+        <div>
+          <p class="sobretitulo" data-i18n="inicio.sobretitulo">Economista · Investigación cuantitativa</p>
+          <h1 id="titulo-inicio">Allessandra Alban Valdiviezo</h1>
+          <p class="frase" data-i18n="inicio.frase">Economista de la PUCP con interés en políticas públicas, sostenibilidad y uso de datos.</p>
+          <a class="boton" href="#proyectos" data-i18n="inicio.boton">Ver mis proyectos</a>
+        </div>
+
+        <!-- Gráfico decorativo (fondo cuantitativo). No representa datos reales. -->
+        <svg class="hero-grafico" viewBox="0 0 420 320" aria-hidden="true" focusable="false">
+          <g class="g-rejilla"><path d="M40 40H400M40 100H400M40 160H400M40 220H400M100 20V280M180 20V280M260 20V280M340 20V280"/></g>
+          <path class="g-ejes" d="M40 20V280H400"/>
+          <path class="g-banda" d="M50 250C150 210 280 100 390 55V105C280 135 160 235 50 285Z"/>
+          <path class="g-recta" d="M50 266L390 80"/>
+          <g class="g-puntos">
+            <circle cx="68" cy="248" r="6"/><circle cx="92" cy="262" r="6"/><circle cx="118" cy="214" r="6"/><circle cx="140" cy="234" r="6"/>
+            <circle cx="166" cy="186" r="6"/><circle cx="190" cy="206" r="6"/><circle cx="214" cy="156" r="6"/><circle cx="238" cy="178" r="6"/>
+            <circle cx="262" cy="128" r="6"/><circle cx="290" cy="152" r="6"/><circle cx="312" cy="98" r="6"/><circle cx="340" cy="120" r="6"/>
+            <circle cx="364" cy="70" r="6"/><circle cx="386" cy="96" r="6"/>
+          </g>
+          <text class="g-formula" x="400" y="305" text-anchor="end">y = β₀ + β₁x + ε</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ===================== SOBRE MÍ ===================== -->
+    <section class="seccion revelar" id="sobre-mi" aria-labelledby="titulo-sobre">
+      <div class="contenedor sobre-rejilla">
+        <!-- FOTO: reemplaza todo el valor de src por "foto.jpg" (misma carpeta que este archivo) -->
+        <img class="foto" width="400" height="500" data-i18n-alt="sobre.altFoto" alt="Espacio reservado para la foto de Allessandra"
+             src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Crect width='400' height='500' fill='%23E5DAF0'/%3E%3Ccircle cx='200' cy='190' r='75' fill='%23B293D0'/%3E%3Cpath d='M60 500c0-130 60-190 140-190s140 60 140 190z' fill='%23B293D0'/%3E%3C/svg%3E">
+        <div>
+          <h2 id="titulo-sobre" data-i18n="sobre.titulo">Sobre mí</h2>
+          <p data-i18n="sobre.parrafo1"></p>
+          <p data-i18n="sobre.parrafo2"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== HABILIDADES ===================== -->
+    <section class="seccion seccion-tinte revelar" id="habilidades" aria-labelledby="titulo-habilidades">
+      <div class="contenedor">
+        <h2 id="titulo-habilidades" data-i18n="habilidades.titulo">Habilidades y herramientas</h2>
+        <!-- script.js rellena estas tarjetas -->
+        <div class="rejilla rejilla-habilidades" id="lista-habilidades"></div>
+      </div>
+    </section>
+
+    <!-- ===================== PROYECTOS ===================== -->
+    <section class="seccion revelar" id="proyectos" aria-labelledby="titulo-proyectos">
+      <div class="contenedor">
+        <h2 id="titulo-proyectos" data-i18n="proyectos.titulo">Proyectos</h2>
+        <p class="intro" data-i18n="proyectos.intro"></p>
+        <!-- script.js crea las 6 tarjetas a partir de la lista PROYECTOS -->
+        <div class="rejilla rejilla-proyectos" id="lista-proyectos"></div>
+      </div>
+    </section>
+
+    <!-- ===================== EXPERIENCIA Y FORMACIÓN ===================== -->
+    <section class="seccion seccion-tinte revelar" id="experiencia" aria-labelledby="titulo-experiencia">
+      <div class="contenedor contenedor-angosto">
+        <h2 id="titulo-experiencia" data-i18n="experiencia.titulo">Experiencia y formación</h2>
+        <!-- script.js crea la línea de tiempo -->
+        <ol class="linea" id="lista-experiencia"></ol>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACTO ===================== -->
+    <section class="seccion revelar" id="contacto" aria-labelledby="titulo-contacto">
+      <div class="contenedor contacto-rejilla">
+        <div>
+          <h2 id="titulo-contacto" data-i18n="contacto.titulo">Contacto</h2>
+          <p data-i18n="contacto.intro"></p>
+          <!-- Las direcciones se editan en CONFIG, al inicio de script.js -->
+          <ul class="redes">
+            <li><a data-red="correo" href="#contacto" data-i18n="contacto.correoRed">Correo</a></li>
+            <li><a data-red="linkedin" href="#contacto" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a data-red="github" href="#contacto" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <!-- Para añadir otra red: copia una línea, cambia data-red y agrégala en CONFIG -->
+          </ul>
+        </div>
+
+        <form class="formulario" id="formulario" novalidate>
+          <div class="campo">
+            <label for="nombre" data-i18n="contacto.nombre">Nombre</label>
+            <input id="nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="error-nombre">
+            <p class="error" id="error-nombre" aria-live="polite"></p>
+          </div>
+          <div class="campo">
+            <label for="correo" data-i18n="contacto.correo">Correo electrónico</label>
+            <input id="correo" name="correo" type="email" autocomplete="email" required aria-describedby="error-correo">
+            <p class="error" id="error-correo" aria-live="polite"></p>
+          </div>
+          <div class="campo">
+            <label for="mensaje" data-i18n="contacto.mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="5" required aria-describedby="error-mensaje"></textarea>
+            <p class="error" id="error-mensaje" aria-live="polite"></p>
+          </div>
+          <button type="submit" class="boton" data-i18n="contacto.enviar">Preparar correo</button>
+          <p class="nota" data-i18n="contacto.nota"></p>
+          <p class="estado" id="estado-formulario" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== PIE DE PÁGINA ===================== -->
+  <footer class="pie">
+    <div class="contenedor">
+      <p>© <span id="anio"></span> Allessandra Alban Valdiviezo. <span data-i18n="footer.derechos">Todos los derechos reservados.</span></p>
+      <a href="#inicio" data-i18n="footer.subir">Volver arriba</a>
+    </div>
+  </footer>
+
+  <noscript><p class="sin-js">Activa JavaScript para ver los proyectos, la trayectoria y el cambio de idioma. / Enable JavaScript to see all content.</p></noscript>
+</body>
+</html>
